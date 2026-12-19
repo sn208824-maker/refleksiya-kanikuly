@@ -19,23 +19,10 @@
     'Желаю всем семьям тепла, уюта и добрых каникул!'
   ];
 
-  var TEA_WHISPERS = [
-    '☕ Горячий чай из самовара и баурсаки на дастархане — самое время для тёплых слов',
-    '☕ Самые важные разговоры случаются за чашкой горячего чая',
-    '☕ Пусть в вашем доме всегда пахнет уютом и мандаринами',
-    '☕ Тёплый вечер начинается с внимания друг к другу'
-  ];
-
   var FIRE_WHISPERS = [
     '🔥 Камин разгорелся теплее и уютнее…',
     '🔥 В комнате стало ещё светлее от живого огня',
     '🔥 Искры камина согревают этот зимний вечер'
-  ];
-
-  var DOMBRA_WHISPERS = [
-    '🎶 Домбра тихо зазвучала — пусть в каждом доме звучат добрые слова',
-    '🎶 Мелодия домбры согревает этот зимний вечер',
-    '🎶 Пусть в вашем доме всегда звучат смех и музыка'
   ];
 
   var GARLAND_LABELS = [
@@ -368,8 +355,6 @@
       var lay = scene.getLayout();
       setRect($('#hs-fireplace'), lay.fireplace);
       setRect($('#hs-window'), lay.win);
-      setRect($('#hs-samovar'), lay.samovar);
-      setRect($('#hs-dombra'), lay.dombra);
       setRect($('#hs-star'), lay.star);
     }
     function setRect(el, r) {
@@ -379,22 +364,11 @@
       el.style.height = r.h + 'px';
     }
 
-    var fireIdx = 0, teaIdx = 0;
+    var fireIdx = 0;
     $('#hs-fireplace').addEventListener('click', function () {
       scene.stokeFire();
       if (global.RoomSound) global.RoomSound.playFireStoke();
       showToast(FIRE_WHISPERS[fireIdx++ % FIRE_WHISPERS.length], 3000);
-    });
-    $('#hs-samovar').addEventListener('click', function () {
-      scene.puffSamovar();
-      if (global.RoomSound) global.RoomSound.playTeaChime();
-      showToast(TEA_WHISPERS[teaIdx++ % TEA_WHISPERS.length], 3600);
-    });
-    var dombraIdx = 0;
-    $('#hs-dombra').addEventListener('click', function () {
-      scene.playDombra();
-      if (global.RoomSound) global.RoomSound.playDombra();
-      showToast(DOMBRA_WHISPERS[dombraIdx++ % DOMBRA_WHISPERS.length], 3600);
     });
     $('#hs-star').addEventListener('click', function () {
       var m = scene.cycleGarlandMode();

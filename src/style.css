@@ -1218,5 +1218,6 @@ body.mode-phone {
 .chip { border-color: rgba(240, 194, 90, 0.35); background: rgba(31, 179, 166, 0.14); }
 .chip:hover, .chip.active { background: rgba(240, 194, 90, 0.24); }
 
-/* QR-блок правее домбры, чтобы она оставалась доступной для нажатия */
-.qr-dock { left: 15.5%; }
+/* QR-блок внизу слева */
+/* QR-блок у левого края, чтобы не закрывать топку камина */
+.qr-dock { left: 14px; }

@@ -37,12 +37,6 @@ const html = `<!DOCTYPE html>
       <div id="hs-window" class="room-hotspot" role="button" aria-label="Тихий салют за окном">
         <span class="hs-tip">🎆 Тихий салют за окном</span>
       </div>
-      <div id="hs-samovar" class="room-hotspot" role="button" aria-label="Самовар с чаем">
-        <span class="hs-tip">☕ Налить тёплого чая</span>
-      </div>
-      <div id="hs-dombra" class="room-hotspot" role="button" aria-label="Домбра у камина">
-        <span class="hs-tip">🎶 Послушать домбру</span>
-      </div>
       <div id="hs-star" class="room-hotspot" role="button" aria-label="Переключить гирлянды">
         <span class="hs-tip">✨ Переключить огоньки гирлянд</span>
       </div>
@@ -56,7 +50,7 @@ const html = `<!DOCTYPE html>
     <header class="top-bar">
       <div class="brand-card">
         <h1 class="brand-title">✨ Уютная новогодняя комната</h1>
-        <p class="brand-sub">Нажимайте на камин, домбру, самовар, звезду или окно · вешайте шары и фото</p>
+        <p class="brand-sub">Нажимайте на камин, звезду или окно · вешайте шары и фото</p>
         <div class="warmth-row">
           <span>🎄 Огоньков на ёлке: <strong id="warmth-count">0</strong></span>
           <div class="warmth-track"><div id="warmth-fill" class="warmth-fill"></div></div>

@@ -75,56 +75,6 @@
     },
 
 
-    // Тёплый перебор домбры: щипковые струны (две струны, настроенные в кварту/унисон)
-    pluck: function (freq, delay, vol, dur) {
-      if (!this.enabled) return;
-      var ctx = this.ensureCtx();
-      if (!ctx) return;
-      try {
-        var t = ctx.currentTime + (delay || 0);
-        var d = dur || 1.6;
-        var master = ctx.createGain();
-        var lp = ctx.createBiquadFilter();
-        lp.type = 'lowpass';
-        lp.frequency.setValueAtTime(3200, t);
-        lp.frequency.exponentialRampToValueAtTime(700, t + d);
-        master.gain.setValueAtTime(0.0001, t);
-        master.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.006);
-        master.gain.exponentialRampToValueAtTime(0.0001, t + d);
-        // корпусный резонанс
-        var body = ctx.createBiquadFilter();
-        body.type = 'peaking';
-        body.frequency.value = 420;
-        body.Q.value = 1.4;
-        body.gain.value = 5;
-        master.connect(lp); lp.connect(body); body.connect(ctx.destination);
-        var partials = [[1, 'sawtooth', 0.35], [1.003, 'triangle', 0.6], [2, 'sine', 0.22], [3, 'sine', 0.08]];
-        for (var i = 0; i < partials.length; i++) {
-          var o = ctx.createOscillator();
-          var g = ctx.createGain();
-          o.type = partials[i][1];
-          o.frequency.setValueAtTime(freq * partials[i][0], t);
-          g.gain.value = partials[i][2];
-          o.connect(g); g.connect(master);
-          o.start(t); o.stop(t + d + 0.05);
-        }
-      } catch (e) {}
-    },
-
-    playDombra: function () {
-      // Күй-подобный мягкий перебор: D4 – A4 – D5 – A4 – F#4 – D4 с аккордом в конце
-      var seq = [
-        [293.66, 0.00], [440.00, 0.16], [587.33, 0.32], [440.00, 0.50],
-        [369.99, 0.66], [293.66, 0.84]
-      ];
-      for (var i = 0; i < seq.length; i++) this.pluck(seq[i][0], seq[i][1], 0.16, 1.3);
-      this.pluck(293.66, 1.08, 0.15, 2.2);
-      this.pluck(440.00, 1.10, 0.13, 2.2);
-      this.pluck(587.33, 1.12, 0.10, 2.2);
-      this.chime(1174.66, 1.2, 1.15, 0.04);
-      this.chime(1760.0, 1.4, 1.3, 0.03);
-    },
-
     chime: function (freq, dur, delay, vol) {
       if (!this.enabled) return;
       var ctx = this.ensureCtx();

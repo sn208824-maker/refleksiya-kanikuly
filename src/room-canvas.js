@@ -6,18 +6,19 @@
 
   // Точки подвеса украшений на центральной ёлке (доли ширины/высоты фоновой картинки 16:9)
   var TREE_SLOTS = [
-    [0.468, 0.150],
-    [0.441, 0.212], [0.498, 0.212],
-    [0.414, 0.278], [0.466, 0.262], [0.524, 0.278],
-    [0.388, 0.345], [0.440, 0.330], [0.494, 0.332], [0.548, 0.346],
-    [0.372, 0.412], [0.426, 0.398], [0.472, 0.414], [0.520, 0.398], [0.566, 0.414],
-    [0.360, 0.480], [0.412, 0.466], [0.456, 0.482], [0.504, 0.466], [0.548, 0.482], [0.584, 0.470],
-    [0.352, 0.548], [0.402, 0.534], [0.446, 0.550], [0.492, 0.534], [0.536, 0.550], [0.584, 0.538],
-    [0.440, 0.236], [0.498, 0.300], [0.404, 0.372], [0.532, 0.372], [0.386, 0.444]
+    [0.495, 0.150],
+    [0.470, 0.205], [0.521, 0.205],
+    [0.447, 0.262], [0.495, 0.250], [0.544, 0.262],
+    [0.424, 0.318], [0.470, 0.306], [0.520, 0.308], [0.566, 0.318],
+    [0.405, 0.374], [0.452, 0.362], [0.497, 0.376], [0.540, 0.362], [0.585, 0.374],
+    [0.388, 0.430], [0.436, 0.418], [0.480, 0.432], [0.524, 0.418], [0.566, 0.432], [0.604, 0.424],
+    [0.376, 0.486], [0.424, 0.474], [0.466, 0.488], [0.510, 0.474], [0.552, 0.488], [0.596, 0.480], [0.620, 0.520],
+    [0.372, 0.540], [0.420, 0.530], [0.464, 0.542], [0.508, 0.530], [0.552, 0.542], [0.596, 0.534],
+    [0.398, 0.578], [0.446, 0.572], [0.494, 0.580], [0.540, 0.572], [0.586, 0.578]
   ];
 
   // Стекло панорамного окна (за бирюзовыми шторами)
-  var WIN = { x: 0.6525, y: 0.040, w: 0.2595, h: 0.546 };
+  var WIN = { x: 0.610, y: 0.040, w: 0.315, h: 0.580 };
 
   function lerp(a, b, t) { return a + (b - a) * t; }
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
@@ -33,8 +34,6 @@
     this.warmthTarget = 0.0;
     this.warmth = 0.0;
     this.fireBoost = 0;
-    this.steamBoost = 0;
-    this.dombraBoost = 0;
     this.garlandMode = 0;
     this.fireworksActive = false;
     this.fireworksUntil = 0;
@@ -49,10 +48,8 @@
 
     this.snow = [];
     this.embers = [];
-    this.steam = [];
     this.fireworks = [];
     this.sparkles = [];
-    this.notes = [];
     this.treeGlints = [];
     this.bokeh = [];
     this.starGlints = [];
@@ -69,22 +66,19 @@
     for (i = 0; i < 26; i++) {
       this.embers.push({ x: Math.random(), y: Math.random(), vy: rnd(0.25, 0.5), life: Math.random(), r: rnd(1, 2.3) });
     }
-    for (i = 0; i < 18; i++) {
-      this.steam.push({ x: rnd(-10, 10), y: Math.random(), r: rnd(7, 15), speed: rnd(0.12, 0.22), phase: Math.random() * TWO_PI });
-    }
     // Мерцающие огоньки гирлянд на ёлке
     for (i = 0; i < 64; i++) {
       var ty = rnd(0.14, 0.62);
-      var half = 0.02 + (ty - 0.10) / 0.53 * 0.105;
-      this.treeGlints.push({ x: 0.468 + rnd(-half, half), y: ty, phase: Math.random() * TWO_PI, speed: rnd(1.4, 3.6), hue: i % 5, r: rnd(1.6, 2.8) });
+      var half = 0.018 + (ty - 0.10) / 0.54 * 0.108;
+      this.treeGlints.push({ x: 0.495 + rnd(-half, half), y: ty, phase: Math.random() * TWO_PI, speed: rnd(1.4, 3.6), hue: i % 5, r: rnd(1.6, 2.8) });
     }
     for (i = 0; i < 7; i++) this.starGlints.push({ a: i / 7 * TWO_PI, phase: Math.random() * TWO_PI });
     // Тёплое боке по комнате
     var spots = [
       [0.08, 0.30], [0.13, 0.22], [0.20, 0.28], [0.27, 0.24], [0.31, 0.33], [0.06, 0.12],
-      [0.18, 0.08], [0.30, 0.05], [0.62, 0.06], [0.70, 0.64], [0.86, 0.70], [0.60, 0.70],
-      [0.36, 0.70], [0.12, 0.80], [0.45, 0.78], [0.26, 0.66], [0.90, 0.30], [0.56, 0.26],
-      [0.22, 0.50], [0.04, 0.55], [0.74, 0.16], [0.40, 0.18], [0.52, 0.14], [0.94, 0.62]
+      [0.18, 0.08], [0.30, 0.05], [0.62, 0.06], [0.66, 0.70], [0.86, 0.80], [0.60, 0.80],
+      [0.36, 0.76], [0.12, 0.84], [0.45, 0.84], [0.26, 0.72], [0.80, 0.66], [0.56, 0.26],
+      [0.30, 0.50], [0.20, 0.62], [0.40, 0.10], [0.40, 0.18], [0.57, 0.12], [0.70, 0.74]
     ];
     for (i = 0; i < spots.length; i++) {
       this.bokeh.push({ x: spots[i][0], y: spots[i][1], r: rnd(10, 26), phase: Math.random() * TWO_PI, speed: rnd(0.5, 1.3), order: Math.random() });
@@ -113,29 +107,6 @@
         vx: rnd(-60, 60), vy: rnd(-150, -60), r: rnd(1.6, 3.4), life: 1.0,
         color: i % 3 === 0 ? '#fff0b0' : (i % 3 === 1 ? '#ffc45a' : '#ff8a3b'), grav: -10
       });
-    }
-  };
-
-  RoomScene.prototype.puffSamovar = function () {
-    this.steamBoost = 1.0;
-    var s = this._samovarTop();
-    for (var i = 0; i < 14; i++) {
-      this.sparkles.push({
-        x: s.x + rnd(-18, 18), y: s.y + rnd(-10, 10),
-        vx: rnd(-30, 30), vy: rnd(-80, -30), r: rnd(1.6, 2.8), life: 1.0, color: '#fff1c4', grav: -20
-      });
-    }
-  };
-
-  RoomScene.prototype.playDombra = function () {
-    this.dombraBoost = 1.0;
-    var d = this._dombraCenter();
-    var glyphs = ['♪', '♫', '♬', '♩'];
-    for (var i = 0; i < 9; i++) {
-      this.notes.push({ x: d.x + rnd(-10, 30), y: d.y + rnd(-20, 20), vx: rnd(10, 45), vy: rnd(-70, -35), life: 1.0, g: glyphs[i % glyphs.length], size: rnd(18, 30), phase: Math.random() * TWO_PI });
-    }
-    for (var k = 0; k < 16; k++) {
-      this.sparkles.push({ x: d.x + rnd(-20, 30), y: d.y + rnd(-30, 30), vx: rnd(-40, 60), vy: rnd(-70, -10), r: rnd(1.5, 3), life: 1.0, color: k % 2 ? '#8fe3d6' : '#ffe39a', grav: 10 });
     }
   };
 
@@ -180,8 +151,8 @@
       ['#e3d4ff', '#b89bff', '#f6f1ff']
     ];
     var pal = palettes[Math.floor(Math.random() * palettes.length)];
-    var cx = rnd(0.14, 0.86);
-    var cy = rnd(0.12, 0.36);
+    var cx = rnd(0.10, 0.86);
+    var cy = rnd(0.07, 0.52);
     var parts = [];
     var n = 40 + Math.floor(Math.random() * 16);
     for (var i = 0; i < n; i++) {
@@ -195,23 +166,15 @@
   };
 
   RoomScene.prototype._fireRect = function () {
-    return { x: this.w * 0.112, y: this.h * 0.445, w: this.w * 0.15, h: this.h * 0.225 };
-  };
-  RoomScene.prototype._samovarTop = function () {
-    return { x: this.w * 0.8155, y: this.h * 0.505 };
-  };
-  RoomScene.prototype._dombraCenter = function () {
-    return { x: this.w * 0.082, y: this.h * 0.56 };
+    return { x: this.w * 0.150, y: this.h * 0.505, w: this.w * 0.118, h: this.h * 0.165 };
   };
 
   RoomScene.prototype.getLayout = function () {
     var W = this.w, H = this.h;
     return {
-      fireplace: { x: W * 0.10, y: H * 0.43, w: W * 0.175, h: H * 0.27 },
+      fireplace: { x: W * 0.13, y: H * 0.49, w: W * 0.16, h: H * 0.21 },
       win: { x: W * WIN.x, y: H * WIN.y, w: W * WIN.w, h: H * WIN.h },
-      samovar: { x: W * 0.768, y: H * 0.49, w: W * 0.10, h: H * 0.25 },
-      dombra: { x: W * 0.028, y: H * 0.365, w: W * 0.10, h: H * 0.43 },
-      star: { x: W * 0.443, y: H * 0.028, w: W * 0.05, h: H * 0.088 }
+      star: { x: W * 0.475, y: H * 0.02, w: W * 0.05, h: H * 0.08 }
     };
   };
 
@@ -223,8 +186,6 @@
   RoomScene.prototype.step = function (dt, now) {
     this.warmth = lerp(this.warmth, this.warmthTarget, Math.min(1, dt * 1.8));
     this.fireBoost = Math.max(0, this.fireBoost - dt * 0.32);
-    this.steamBoost = Math.max(0, this.steamBoost - dt * 0.38);
-    this.dombraBoost = Math.max(0, this.dombraBoost - dt * 0.3);
     var i;
 
     for (i = 0; i < this.snow.length; i++) {
@@ -238,11 +199,6 @@
       em.life += dt * (0.5 + this.fireBoost * 0.6);
       em.y -= em.vy * dt * (1 + this.fireBoost);
       if (em.life >= 1 || em.y < 0) { em.life = 0; em.y = rnd(0.75, 0.95); em.x = rnd(0.2, 0.8); }
-    }
-    for (i = 0; i < this.steam.length; i++) {
-      var sm = this.steam[i];
-      sm.y += sm.speed * dt * (1 + this.steamBoost * 1.5);
-      if (sm.y > 1) sm.y = 0;
     }
     if (this.fireworksActive) {
       if (now > this.fireworksUntil) this.fireworksActive = false;
@@ -267,13 +223,6 @@
       if (sk.life <= 0) { this.sparkles.splice(sp, 1); continue; }
       sk.x += sk.vx * dt; sk.y += sk.vy * dt; sk.vy += (sk.grav || 0) * dt;
     }
-    for (var n = this.notes.length - 1; n >= 0; n--) {
-      var nt = this.notes[n];
-      nt.life -= dt * 0.38;
-      if (nt.life <= 0) { this.notes.splice(n, 1); continue; }
-      nt.x += (nt.vx + Math.sin(now * 0.004 + nt.phase) * 18) * dt;
-      nt.y += nt.vy * dt;
-    }
   };
 
   RoomScene.prototype.render = function (now) {
@@ -289,8 +238,6 @@
 
     this._drawWindowEffects(ctx, W, H, t);
     this._drawFireplaceEffects(ctx, W, H, t, warmth);
-    this._drawDombraGlow(ctx, W, H, t);
-    this._drawSamovarSteam(ctx, W, H, t);
     this._drawTreeGlints(ctx, W, H, t, warmth);
     this._drawStarGlow(ctx, W, H, t, warmth);
     this._drawBokeh(ctx, W, H, t, warmth);
@@ -374,7 +321,7 @@
   };
 
   RoomScene.prototype._drawFireplaceEffects = function (ctx, W, H, t, warmth) {
-    var f = { x: W * 0.112, y: H * 0.445, w: W * 0.15, h: H * 0.225 };
+    var f = { x: W * 0.150, y: H * 0.505, w: W * 0.118, h: H * 0.165 };
     var flick = 0.85 + Math.sin(t * 8.3) * 0.08 + Math.sin(t * 13.7) * 0.05;
     var boost = 1 + this.fireBoost * 0.9;
     var cx = f.x + f.w * 0.5, cy = f.y + f.h * 0.72;
@@ -418,40 +365,6 @@
     ctx.restore();
   };
 
-  RoomScene.prototype._drawDombraGlow = function (ctx, W, H, t) {
-    if (this.dombraBoost <= 0) return;
-    var d = this._dombraCenter();
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    var g = ctx.createRadialGradient(d.x, d.y, 4, d.x, d.y, W * 0.11);
-    g.addColorStop(0, 'rgba(255, 220, 140, ' + (0.42 * this.dombraBoost).toFixed(3) + ')');
-    g.addColorStop(0.6, 'rgba(90, 210, 195, ' + (0.16 * this.dombraBoost).toFixed(3) + ')');
-    g.addColorStop(1, 'rgba(90, 210, 195, 0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(d.x, d.y, W * 0.11, 0, TWO_PI); ctx.fill();
-    ctx.restore();
-  };
-
-  RoomScene.prototype._drawSamovarSteam = function (ctx, W, H, t) {
-    var s = this._samovarTop();
-    var scale = W / 1280;
-    var base = 0.42 + this.steamBoost * 0.4;
-    for (var i = 0; i < this.steam.length; i++) {
-      var sm = this.steam[i];
-      var rise = (95 + this.steamBoost * 60) * scale;
-      var py = s.y - sm.y * rise;
-      var px = s.x + sm.x * scale + Math.sin(t * 1.6 + sm.phase + sm.y * 4) * 11 * scale + sm.y * 14 * scale;
-      var r = sm.r * scale * (0.7 + sm.y * 1.2);
-      var a = Math.sin(sm.y * Math.PI) * base;
-      var g = ctx.createRadialGradient(px, py, 1, px, py, r);
-      g.addColorStop(0, 'rgba(255, 250, 240, ' + a.toFixed(3) + ')');
-      g.addColorStop(0.6, 'rgba(240, 248, 255, ' + (a * 0.45).toFixed(3) + ')');
-      g.addColorStop(1, 'rgba(240, 248, 255, 0)');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(px, py, r, 0, TWO_PI); ctx.fill();
-    }
-  };
-
   RoomScene.prototype._drawTreeGlints = function (ctx, W, H, t, warmth) {
     var modes = [
       ['#ffe9a6', '#ffd36b', '#fff6d6', '#ffbf5c', '#ffe9a6'],
@@ -490,7 +403,7 @@
   };
 
   RoomScene.prototype._drawStarGlow = function (ctx, W, H, t, warmth) {
-    var x = W * 0.468, y = H * 0.073;
+    var x = W * 0.500, y = H * 0.062;
     var pulse = 1 + Math.sin(t * 2.4) * 0.08;
     var r = W * (0.035 + warmth * 0.03) * pulse;
     ctx.save();
@@ -554,17 +467,6 @@
       ctx.shadowColor = s.color;
       ctx.shadowBlur = 8;
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TWO_PI); ctx.fill();
-      ctx.restore();
-    }
-    for (i = 0; i < this.notes.length; i++) {
-      var n = this.notes[i];
-      ctx.save();
-      ctx.globalAlpha = clamp(n.life, 0, 1);
-      ctx.font = 'bold ' + Math.round(n.size * (W / 1280 + 0.2)) + 'px Georgia, serif';
-      ctx.fillStyle = i % 2 ? '#ffe39a' : '#9ff0e2';
-      ctx.shadowColor = 'rgba(255, 220, 140, 0.9)';
-      ctx.shadowBlur = 12;
-      ctx.fillText(n.g, n.x, n.y);
       ctx.restore();
     }
   };
