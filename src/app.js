@@ -14,13 +14,13 @@
     'Сегодня вечером я обниму ребёнка без повода',
     'Сегодня вечером я попью чай и просто поговорю по душам',
     'Сегодня вечером я отложу телефон и выслушаю до конца',
-    'Сегодня вечером я вспомню, каким я был в 14 лет',
-    'Сегодня вечером я поблагодарю за то, что он у меня есть',
+    'Сегодня вечером я вспомню себя в 14 лет',
+    'Сегодня вечером я поблагодарю своего ребёнка за то, что мы есть друг у друга',
     'Желаю всем семьям тепла, уюта и добрых каникул!'
   ];
 
   var TEA_WHISPERS = [
-    '☕ Чай с мандаринами готов — самое время для тёплых слов',
+    '☕ Горячий чай из самовара и баурсаки на дастархане — самое время для тёплых слов',
     '☕ Самые важные разговоры случаются за чашкой горячего чая',
     '☕ Пусть в вашем доме всегда пахнет уютом и мандаринами',
     '☕ Тёплый вечер начинается с внимания друг к другу'
@@ -30,6 +30,12 @@
     '🔥 Камин разгорелся теплее и уютнее…',
     '🔥 В комнате стало ещё светлее от живого огня',
     '🔥 Искры камина согревают этот зимний вечер'
+  ];
+
+  var DOMBRA_WHISPERS = [
+    '🎶 Домбра тихо зазвучала — пусть в каждом доме звучат добрые слова',
+    '🎶 Мелодия домбры согревает этот зимний вечер',
+    '🎶 Пусть в вашем доме всегда звучат смех и музыка'
   ];
 
   var GARLAND_LABELS = [
@@ -273,9 +279,9 @@
 
     function renderOrnaments(animateId) {
       ornamentLayer.innerHTML = '';
-      var scale = Math.min(1.12, Math.max(0.76, scene.h / 920));
-      var ballPx = Math.round(50 * scale);
-      var photoPx = Math.round(62 * scale);
+      var scale = Math.min(1.15, Math.max(0.55, scene.h / 1080));
+      var ballPx = Math.round(54 * scale);
+      var photoPx = Math.round(66 * scale);
 
       ornaments.forEach(function (orn, idx) {
         var slot = orn.slot != null ? orn.slot : (idx % (global.TREE_SLOTS_COUNT || 28));
@@ -297,6 +303,7 @@
           el.innerHTML =
             '<div class="orn-string"></div>' +
             '<div class="orn-cap"></div>' +
+            '<div class="orn-ribbon"></div>' +
             '<div class="orn-photo-frame">' +
               '<img src="' + orn.photo + '" alt="Фото на ёлке">' +
               (orn.text ? '<span class="orn-photo-badge">✨</span>' : '') +
@@ -306,6 +313,7 @@
           el.innerHTML =
             '<div class="orn-string"></div>' +
             '<div class="orn-cap"></div>' +
+            '<div class="orn-ribbon"></div>' +
             '<div class="orn-ball c-' + esc(colorObj.id) + '">' +
               '<span class="orn-glyph">' + colorObj.glyph + '</span>' +
             '</div>' +
@@ -361,6 +369,7 @@
       setRect($('#hs-fireplace'), lay.fireplace);
       setRect($('#hs-window'), lay.win);
       setRect($('#hs-samovar'), lay.samovar);
+      setRect($('#hs-dombra'), lay.dombra);
       setRect($('#hs-star'), lay.star);
     }
     function setRect(el, r) {
@@ -380,6 +389,12 @@
       scene.puffSamovar();
       if (global.RoomSound) global.RoomSound.playTeaChime();
       showToast(TEA_WHISPERS[teaIdx++ % TEA_WHISPERS.length], 3600);
+    });
+    var dombraIdx = 0;
+    $('#hs-dombra').addEventListener('click', function () {
+      scene.playDombra();
+      if (global.RoomSound) global.RoomSound.playDombra();
+      showToast(DOMBRA_WHISPERS[dombraIdx++ % DOMBRA_WHISPERS.length], 3600);
     });
     $('#hs-star').addEventListener('click', function () {
       var m = scene.cycleGarlandMode();

@@ -1046,3 +1046,177 @@ body.mode-phone {
   .qr-box { width: 146px; height: 146px; }
   .btn { font-size: 12.5px; padding: 8px 11px; }
 }
+
+/* ==================== v2: 3D-мультяшная казахская гостиная ==================== */
+body.mode-room {
+  background: radial-gradient(ellipse at 50% 45%, #2a1a10 0%, #160e0a 55%, #0a0604 100%);
+}
+
+#room-view { background: transparent; }
+
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #1a100b;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(247, 201, 102, 0.12);
+}
+
+#room-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#stage #room-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#stage #hotspot-layer { z-index: 4; }
+#stage #ornament-layer { z-index: 6; }
+
+.room-hotspot:hover {
+  background: radial-gradient(circle, rgba(255, 224, 150, 0.16), transparent 70%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 224, 150, 0.22);
+}
+
+/* Глянцевые 3D-шары */
+.orn-ball {
+  box-shadow:
+    inset -9px -11px 18px rgba(0, 0, 0, 0.5),
+    inset 7px 7px 13px rgba(255, 255, 255, 0.42),
+    inset 0 -3px 6px rgba(255, 235, 180, 0.25),
+    0 0 20px var(--orn-glow, rgba(247, 201, 102, 0.7)),
+    0 8px 16px rgba(0, 0, 0, 0.5);
+  border: 1.5px solid rgba(255, 244, 210, 0.55);
+}
+
+.orn-ball::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 46%;
+  height: 16%;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22%, rgba(255, 236, 180, 0.55) 22% 24%, transparent 24% 30%),
+    linear-gradient(180deg, transparent, rgba(255, 230, 160, 0.22), transparent);
+  clip-path: polygon(0 50%, 12% 0, 25% 50%, 12% 100%, 25% 50%, 37% 0, 50% 50%, 37% 100%, 50% 50%, 62% 0, 75% 50%, 62% 100%, 75% 50%, 87% 0, 100% 50%, 87% 100%, 75% 50%, 62% 100%, 50% 50%, 37% 100%, 25% 50%, 12% 100%);
+  opacity: 0.7;
+}
+
+.orn-ball .orn-glyph { position: relative; z-index: 1; font-size: calc(var(--orn-size, 52px) * 0.36); }
+
+.orn-ball::before {
+  z-index: 2;
+  width: 34%;
+  height: 18%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.95), rgba(255,255,255,0) 72%);
+}
+
+.orn-ribbon {
+  width: 12px;
+  height: 10px;
+  margin: -1px auto -3px;
+  position: relative;
+  z-index: 3;
+}
+.orn-ribbon::before, .orn-ribbon::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  width: 8px;
+  height: 6px;
+  border-radius: 60% 40% 60% 40%;
+  background: linear-gradient(135deg, #1fb3a6, #0e6f68);
+  border: 1px solid rgba(255, 226, 150, 0.8);
+}
+.orn-ribbon::before { left: -1px; transform: rotate(-25deg); }
+.orn-ribbon::after { right: -1px; transform: rotate(25deg) scaleX(-1); }
+
+/* Фото-медальоны с золотым ободком и бирюзовым казахским акцентом */
+.orn-photo-frame {
+  background: linear-gradient(145deg, #fff4c4, #e0a83c 45%, #9a6516);
+  box-shadow:
+    0 0 24px rgba(255, 212, 118, 0.8),
+    0 10px 20px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 2px rgba(255, 248, 220, 0.6);
+  padding: 5px;
+}
+.orn-photo-frame img {
+  border: 3px solid #1aa89c;
+  box-shadow: 0 0 0 1.5px rgba(255, 240, 190, 0.9), inset 0 0 10px rgba(0,0,0,0.25);
+}
+.orn-photo-badge {
+  background: linear-gradient(135deg, #3fd0c2, #12857b);
+  color: #fff8e0;
+  border-color: #ffe6a0;
+}
+
+.zoom-photo-wrap {
+  background: linear-gradient(145deg, #fff2be, #d99b32, #8c5a14);
+  position: relative;
+}
+.zoom-photo-wrap img { border: 5px solid #1aa89c; box-shadow: 0 0 0 2px #ffe6a0; }
+
+/* Бирюзово-золотые казахские акценты интерфейса */
+.brand-card, .qr-card, .btn, .contacts-pill, .qr-pill-btn, .modal-card {
+  border-color: rgba(247, 201, 102, 0.38);
+}
+.brand-card {
+  background: linear-gradient(160deg, rgba(20, 46, 46, 0.78), rgba(26, 17, 16, 0.82));
+}
+.qr-card {
+  background: linear-gradient(165deg, rgba(16, 44, 44, 0.9), rgba(24, 15, 14, 0.92));
+}
+.modal-card {
+  background: linear-gradient(165deg, #17302f, #1d1316 70%);
+}
+.warmth-fill {
+  background: linear-gradient(90deg, #1aa89c, #f0c25a, #fff3c4);
+}
+
+/* Телефон */
+body.mode-phone {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(31, 179, 166, 0.28), transparent 48%),
+    radial-gradient(circle at 90% 10%, rgba(240, 180, 70, 0.26), transparent 46%),
+    linear-gradient(180deg, #10201f 0%, #120d0c 100%);
+}
+.phone-card {
+  background: linear-gradient(165deg, rgba(16, 42, 41, 0.92), rgba(28, 18, 16, 0.94));
+  border: 1.5px solid rgba(240, 194, 90, 0.45);
+  box-shadow: 0 16px 44px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(31, 179, 166, 0.25);
+}
+.kz-ornament {
+  height: 12px;
+  margin: 0 auto 10px;
+  width: min(260px, 80%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' viewBox='0 0 40 12'%3E%3Cpath d='M0 6 L6 1 L12 6 L6 11 Z M20 6 L26 1 L32 6 L26 11 Z' fill='none' stroke='%23f0c25a' stroke-width='1.3'/%3E%3Cpath d='M14 6 h4 M34 6 h4' stroke='%231fb3a6' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 40px 12px;
+  opacity: 0.9;
+}
+.phone-status-pill { border-color: rgba(63, 208, 194, 0.5); }
+.chip { border-color: rgba(240, 194, 90, 0.35); background: rgba(31, 179, 166, 0.14); }
+.chip:hover, .chip.active { background: rgba(240, 194, 90, 0.24); }
+
+/* QR-блок правее домбры, чтобы она оставалась доступной для нажатия */
+.qr-dock { left: 15.5%; }

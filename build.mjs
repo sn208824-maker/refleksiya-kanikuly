@@ -8,6 +8,8 @@ const roomCanvasJs = fs.readFileSync(path.join(root, 'src/room-canvas.js'), 'utf
 const appJs = fs.readFileSync(path.join(root, 'src/app.js'), 'utf8');
 const peerJs = fs.readFileSync('/workspace/cifrovaya-baige-repo/vendor/peerjs.min.js', 'utf8');
 const qrJs = fs.readFileSync('/workspace/cifrovaya-baige-repo/vendor/qrcode.js', 'utf8');
+const bgB64 = fs.readFileSync(path.join(root, 'assets/room_bg_1920x1080.jpg')).toString('base64');
+const bgData = 'data:image/jpeg;base64,' + bgB64;
 
 const safeScript = (s) => s.replace(/<\/script/gi, '<\\/script');
 
@@ -23,6 +25,8 @@ const html = `<!DOCTYPE html>
 <body>
   <!-- ==================== BIG SCREEN ROOM VIEW ==================== -->
   <div id="room-view" class="hidden">
+    <div id="stage">
+    <img id="room-bg" src="${bgData}" alt="" draggable="false">
     <canvas id="room-canvas"></canvas>
 
     <!-- Interactive Hotspots -->
@@ -36,6 +40,9 @@ const html = `<!DOCTYPE html>
       <div id="hs-samovar" class="room-hotspot" role="button" aria-label="Самовар с чаем">
         <span class="hs-tip">☕ Налить тёплого чая</span>
       </div>
+      <div id="hs-dombra" class="room-hotspot" role="button" aria-label="Домбра у камина">
+        <span class="hs-tip">🎶 Послушать домбру</span>
+      </div>
       <div id="hs-star" class="room-hotspot" role="button" aria-label="Переключить гирлянды">
         <span class="hs-tip">✨ Переключить огоньки гирлянд</span>
       </div>
@@ -43,12 +50,13 @@ const html = `<!DOCTYPE html>
 
     <!-- Tree Ornaments & Photos -->
     <div id="ornament-layer"></div>
+    </div>
 
     <!-- Top Bar -->
     <header class="top-bar">
       <div class="brand-card">
         <h1 class="brand-title">✨ Уютная новогодняя комната</h1>
-        <p class="brand-sub">Нажимайте на камин, самовар, звезду или окно · вешайте шары и фото</p>
+        <p class="brand-sub">Нажимайте на камин, домбру, самовар, звезду или окно · вешайте шары и фото</p>
         <div class="warmth-row">
           <span>🎄 Огоньков на ёлке: <strong id="warmth-count">0</strong></span>
           <div class="warmth-track"><div id="warmth-fill" class="warmth-fill"></div></div>
@@ -98,6 +106,7 @@ const html = `<!DOCTYPE html>
   <!-- ==================== MOBILE PHONE CONTROLLER VIEW ==================== -->
   <main id="phone-view" class="hidden">
     <div class="phone-header">
+      <div class="kz-ornament" aria-hidden="true"></div>
       <h1>🎄 Уютная новогодняя комната</h1>
       <p>Повесьте на общую ёлку светящийся шар с продолжением фразы «Сегодня вечером я…», тёплым пожеланием или своей фотографией</p>
       <div class="phone-status-pill">
@@ -114,7 +123,7 @@ const html = `<!DOCTYPE html>
 
       <div class="field">
         <label for="phone-name">Ваше имя или семья (по желанию)</label>
-        <input id="phone-name" class="text-input" type="text" maxlength="60" placeholder="Например: Семья Ивановых или Мама Ани">
+        <input id="phone-name" class="text-input" type="text" maxlength="60" placeholder="Например: Мама Аяны или Семья Сериковых">
       </div>
 
       <div class="field">
@@ -177,7 +186,7 @@ const html = `<!DOCTYPE html>
 
       <div class="field">
         <label for="local-name">Имя или семья (по желанию)</label>
-        <input id="local-name" class="text-input" type="text" maxlength="60" placeholder="Например: Семья Ивановых">
+        <input id="local-name" class="text-input" type="text" maxlength="60" placeholder="Например: Мама Аяны или Семья Сериковых">
       </div>
 
       <div class="field">
